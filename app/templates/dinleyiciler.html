@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block icerik %}
+<h2>Dinleyiciler</h2>
+<div class="panel">
+  <h3>Yeni Dinleyici Ekle</h3>
+  <form class="satir" method="post">
+    <label>Ad<input name="ad" required></label>
+    <label>Soyad<input name="soyad" required></label>
+    <label>Cinsiyet<select name="cinsiyet"><option value="">—</option><option value="E">E</option><option value="K">K</option></select></label>
+    <label>E-posta<input name="eposta" type="email" required></label>
+    <label>Telefon<input name="telefon"></label>
+    <label>Doğum Yılı<input name="dogum" type="number" min="1920" max="2015" style="width:90px"></label>
+    <label>Şehir<select name="sehir"><option value="">—</option>{% for s in sehirler %}<option value="{{ s.SehirID }}">{{ s.SehirAdi }}</option>{% endfor %}</select></label>
+    <button type="submit">Kaydet</button>
+  </form>
+</div>
+<div class="panel">
+  <form class="satir" method="get" style="margin-bottom:10px">
+    <label>Ara (ad, soyad, e-posta)<input name="ara" value="{{ ara }}" style="width:260px"></label><button type="submit">Ara</button>
+  </form>
+  <table>
+    <tr><th>#</th><th>Ad Soyad</th><th>E-posta</th><th>Şehir</th><th class="sayi">Aktif Bilet</th><th class="sayi">Harcama (₺)</th><th></th></tr>
+    {% for d in liste %}<tr><td>{{ d.DinleyiciID }}</td><td>{{ d.Ad }} {{ d.Soyad }}</td><td>{{ d.Eposta }}</td><td>{{ d.SehirAdi or '—' }}</td><td class="sayi">{{ d.BiletSayisi }}</td><td class="sayi">{{ "{:,.2f}".format(d.Harcama) }}</td>
+      <td><form method="post" action="{{ url_for('dinleyici_sil', din_id=d.DinleyiciID) }}"><button class="ikincil">Sil</button></form></td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

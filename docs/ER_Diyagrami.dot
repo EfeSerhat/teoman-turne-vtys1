@@ -1,0 +1,134 @@
+digraph ER {
+  graph [rankdir=TB, splines=true, nodesep=0.6, ranksep=1.3, concentrate=false, pad=0.3, bgcolor="white",
+         label="Teoman Konser Turnesi Yönetim Veritabanı — ER Diyagramı (Crow's Foot gösterimi)",
+         labelloc=t, fontname="DejaVu Sans Bold", fontsize=20];
+  node  [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge  [fontname="DejaVu Sans", fontsize=10, color="#444444", penwidth=1.3, dir=both];
+
+  Sehir [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5597">
+<TR><TD BGCOLOR="#2F5597" ALIGN="CENTER"><FONT COLOR="white"><B>Sehir</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pk"><B>PK</B>  SehirID : INT</TD></TR>
+<TR><TD ALIGN="LEFT">SehirAdi : VARCHAR(50) <I>UQ</I></TD></TR>
+<TR><TD ALIGN="LEFT">Bolge : VARCHAR(30)</TD></TR>
+</TABLE>>];
+
+  Mekan [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5597">
+<TR><TD BGCOLOR="#2F5597"><FONT COLOR="white"><B>Mekan</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pk"><B>PK</B>  MekanID : INT</TD></TR>
+<TR><TD ALIGN="LEFT">MekanAdi : VARCHAR(100)</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="fk"><B>FK</B>  SehirID : INT</TD></TR>
+<TR><TD ALIGN="LEFT">Kapasite : INT</TD></TR>
+<TR><TD ALIGN="LEFT">MekanTuru : VARCHAR(30)</TD></TR>
+<TR><TD ALIGN="LEFT">Adres : VARCHAR(200)</TD></TR>
+</TABLE>>];
+
+  Turne [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5597">
+<TR><TD BGCOLOR="#2F5597"><FONT COLOR="white"><B>Turne</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pk"><B>PK</B>  TurneID : INT</TD></TR>
+<TR><TD ALIGN="LEFT">TurneAdi : VARCHAR(100)</TD></TR>
+<TR><TD ALIGN="LEFT">BaslangicTarihi : DATE</TD></TR>
+<TR><TD ALIGN="LEFT">BitisTarihi : DATE</TD></TR>
+</TABLE>>];
+
+  Konser [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#C00000">
+<TR><TD BGCOLOR="#C00000"><FONT COLOR="white"><B>Konser</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pk"><B>PK</B>  KonserID : INT</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="fk1"><B>FK</B>  TurneID : INT</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="fk2"><B>FK</B>  MekanID : INT</TD></TR>
+<TR><TD ALIGN="LEFT">KonserTarihi : DATE</TD></TR>
+<TR><TD ALIGN="LEFT">BaslangicSaati : TIME</TD></TR>
+<TR><TD ALIGN="LEFT">Durum : VARCHAR(15)</TD></TR>
+</TABLE>>];
+
+  BiletKategori [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5597">
+<TR><TD BGCOLOR="#2F5597"><FONT COLOR="white"><B>BiletKategori</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pk"><B>PK</B>  KategoriID : INT</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="fk"><B>FK</B>  KonserID : INT</TD></TR>
+<TR><TD ALIGN="LEFT">KategoriAdi : VARCHAR(30)</TD></TR>
+<TR><TD ALIGN="LEFT">Fiyat : DECIMAL(10,2)</TD></TR>
+<TR><TD ALIGN="LEFT">Kontenjan : INT</TD></TR>
+</TABLE>>];
+
+  Bilet [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5597">
+<TR><TD BGCOLOR="#2F5597"><FONT COLOR="white"><B>Bilet</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pk"><B>PK</B>  BiletID : INT</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="fk1"><B>FK</B>  KategoriID : INT</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="fk2"><B>FK</B>  DinleyiciID : INT</TD></TR>
+<TR><TD ALIGN="LEFT">SatisTarihi : DATETIME</TD></TR>
+<TR><TD ALIGN="LEFT">OdenenTutar : DECIMAL(10,2)</TD></TR>
+<TR><TD ALIGN="LEFT">Durum : VARCHAR(10)</TD></TR>
+</TABLE>>];
+
+  Dinleyici [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#2F5597">
+<TR><TD BGCOLOR="#2F5597"><FONT COLOR="white"><B>Dinleyici</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pk"><B>PK</B>  DinleyiciID : INT</TD></TR>
+<TR><TD ALIGN="LEFT">Ad : VARCHAR(50)</TD></TR>
+<TR><TD ALIGN="LEFT">Soyad : VARCHAR(50)</TD></TR>
+<TR><TD ALIGN="LEFT">Cinsiyet : CHAR(1)</TD></TR>
+<TR><TD ALIGN="LEFT">Eposta : VARCHAR(100) <I>UQ</I></TD></TR>
+<TR><TD ALIGN="LEFT">Telefon : VARCHAR(15)</TD></TR>
+<TR><TD ALIGN="LEFT">DogumYili : SMALLINT</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="fk"><B>FK</B>  SehirID : INT</TD></TR>
+<TR><TD ALIGN="LEFT">KayitTarihi : DATETIME</TD></TR>
+</TABLE>>];
+
+  Album [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#548235">
+<TR><TD BGCOLOR="#548235"><FONT COLOR="white"><B>Album</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pk"><B>PK</B>  AlbumID : INT</TD></TR>
+<TR><TD ALIGN="LEFT">AlbumAdi : VARCHAR(100) <I>UQ</I></TD></TR>
+<TR><TD ALIGN="LEFT">CikisYili : SMALLINT</TD></TR>
+</TABLE>>];
+
+  Sarki [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#548235">
+<TR><TD BGCOLOR="#548235"><FONT COLOR="white"><B>Sarki</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pk"><B>PK</B>  SarkiID : INT</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="fk"><B>FK</B>  AlbumID : INT</TD></TR>
+<TR><TD ALIGN="LEFT">SarkiAdi : VARCHAR(100)</TD></TR>
+<TR><TD ALIGN="LEFT">SureSaniye : SMALLINT</TD></TR>
+</TABLE>>];
+
+  SetList [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7030A0">
+<TR><TD BGCOLOR="#7030A0"><FONT COLOR="white"><B>SetList</B>  (Konser ⇄ Sarki)</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="fk1"><B>PK,FK</B>  KonserID : INT</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="fk2"><B>PK,FK</B>  SarkiID : INT</TD></TR>
+<TR><TD ALIGN="LEFT">SiraNo : TINYINT</TD></TR>
+<TR><TD ALIGN="LEFT">Bis : BOOLEAN</TD></TR>
+</TABLE>>];
+
+  SarkiEtkilesim [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" COLOR="#7030A0">
+<TR><TD BGCOLOR="#7030A0"><FONT COLOR="white"><B>SarkiEtkilesim</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pk"><B>PK</B>  EtkilesimID : INT</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="fk1"><B>FK</B>  DinleyiciID : INT</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="fk2"><B>FK</B>  KonserID, SarkiID</TD></TR>
+<TR><TD ALIGN="LEFT">Puan : TINYINT (1-5)</TD></TR>
+<TR><TD ALIGN="LEFT">Yorum : VARCHAR(255)</TD></TR>
+<TR><TD ALIGN="LEFT">Tarih : DATETIME</TD></TR>
+</TABLE>>];
+
+  // arrowtail = 1 tarafı (tee-tee: tam bir), arrowhead = N tarafı (crow + odot/tee)
+  Sehir     -> Mekan           [arrowtail=teetee, arrowhead=crowtee,  label="1 : N  bulunur"];
+  Sehir     -> Dinleyici       [arrowtail=teeodot, arrowhead=crowodot, label="1 : N  yaşar"];
+  Turne     -> Konser         [arrowtail=teetee, arrowhead=crowtee,  label="1 : N  içerir"];
+  Mekan     -> Konser         [arrowtail=teetee, arrowhead=crowodot, label="1 : N  ev sahipliği"];
+  Konser    -> BiletKategori   [arrowtail=teetee, arrowhead=crowodot, label="1 : N  sahiptir"];
+  BiletKategori -> Bilet      [arrowtail=teetee, arrowhead=crowodot, label="1 : N  satılır"];
+  Dinleyici -> Bilet          [arrowtail=teetee, arrowhead=crowodot, label="1 : N  satın alır"];
+  Album     -> Sarki           [arrowtail=teetee, arrowhead=crowtee,  label="1 : N  içerir"];
+  Konser    -> SetList        [arrowtail=teetee, arrowhead=crowodot, label="1 : N"];
+  Sarki     -> SetList        [arrowtail=teetee, arrowhead=crowodot, label="1 : N"];
+  SetList  -> SarkiEtkilesim [arrowtail=teetee, arrowhead=crowodot, label="1 : N  puanlanır"];
+  Dinleyici -> SarkiEtkilesim [arrowtail=teetee, arrowhead=crowodot, label="1 : N  puan verir"];
+
+  
+}

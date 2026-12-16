@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block icerik %}
+<h2>SQL Raporları</h2>
+<div class="sekmeler">{% for r in raporlar %}<a href="{{ url_for('raporlar', no=r.no) }}" class="{{ 'aktif' if r.no == rapor.no }}">Sorgu {{ r.no }}</a>{% endfor %}</div>
+<div class="panel">
+  <h3>Sorgu {{ rapor.no }}: {{ rapor.baslik }}</h3>
+  <p class="ince">{{ rapor.aciklama }}</p>
+  <pre class="sql">{{ rapor.sql }}</pre>
+  <p class="ince"><b>{{ satirlar|length }}</b> satır döndü.</p>
+  {% if satirlar %}
+  <table>
+    <tr>{% for kol in satirlar[0].keys() %}<th>{{ kol }}</th>{% endfor %}</tr>
+    {% for s in satirlar %}<tr>{% for v in s.values() %}<td class="{{ 'sayi' if v is number }}">{{ v }}</td>{% endfor %}</tr>{% endfor %}
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block icerik %}
+<div class="kartlar">
+  <div class="kart"><div class="etiket">Konser</div><div class="deger">{{ ozet.KonserSayisi }}</div></div>
+  <div class="kart"><div class="etiket">Kayıtlı Dinleyici</div><div class="deger">{{ ozet.DinleyiciSayisi }}</div></div>
+  <div class="kart"><div class="etiket">Aktif Bilet</div><div class="deger">{{ ozet.AktifBilet }}</div></div>
+  <div class="kart"><div class="etiket">Toplam Hasılat</div><div class="deger">{{ "{:,.0f}".format(ozet.ToplamHasilat).replace(",", ".") }} ₺</div></div>
+</div>
+<div class="panel">
+  <h3>Konser Takvimi <span class="ince">(kaynak: vw_KonserOzet view'i)</span></h3>
+  <table>
+    <tr><th>#</th><th>Tarih</th><th>Turne</th><th>Mekan</th><th>Şehir</th><th class="sayi">Kapasite</th><th class="sayi">Satılan</th><th class="sayi">Hasılat (₺)</th><th>Durum</th><th></th></tr>
+    {% for k in konserler %}
+    <tr>
+      <td>{{ k.KonserID }}</td><td>{{ k.KonserTarihi.strftime('%d.%m.%Y') }}</td><td>{{ k.TurneAdi }}</td>
+      <td>{{ k.MekanAdi }}</td><td>{{ k.SehirAdi }}</td><td class="sayi">{{ k.Kapasite }}</td>
+      <td class="sayi">{{ k.SatilanBilet|int }}</td><td class="sayi">{{ "{:,.2f}".format(k.Hasilat) }}</td>
+      <td><span class="rozet {{ k.Durum }}">{{ k.Durum }}</span></td>
+      <td><a class="lnk" href="{{ url_for('konser_detay', konser_id=k.KonserID) }}">Detay →</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
